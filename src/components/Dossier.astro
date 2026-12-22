@@ -1,0 +1,92 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import ExhibitionRows from './ExhibitionRows.astro';
+import { cv, dossier, exhibitions } from '../data/site.js';
+import { asset } from '../lib/plates.js';
+
+// The size label is measured from the real file, never typed by hand.
+const bytes = statSync(join(process.cwd(), 'public', cv.file)).size;
+const size = bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+const shown = exhibitions.group.slice(0, exhibitions.groupShown);
+const rest = exhibitions.group.slice(exhibitions.groupShown);
+---
+
+<section class="section dossier" id="cv" aria-labelledby="cv-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="overline mono">Dossier</p>
+        <h2 id="cv-title">{dossier.title}</h2>
+      </div>
+      <p class="section-note">{dossier.biography}</p>
+    </div>
+
+    <div class="dossier-grid">
+      <div class="credentials">
+        <h3 class="subhead mono">Faculty appointment</h3>
+        <p class="rank">{dossier.appointment.rank}</p>
+        <p>{dossier.appointment.place}</p>
+        <p class="rows-note">Current research: {dossier.appointment.research}</p>
+
+        <h3 class="subhead mono">Education</h3>
+        <ul class="rows">
+          {
+            dossier.education.map((e) => (
+              <li>
+                <span class="mono">{e.year}</span>
+                <div>
+                  <p>{e.degree}</p>
+                  <p class="rows-note">{e.place}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="subhead mono">Professional bodies</h3>
+        <ul class="rows">
+          {
+            dossier.memberships.map((m) => (
+              <li>
+                <span class="mono">{m.since}</span>
+                <p>{m.name}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="exhibitions">
+        <h3 class="subhead mono">Solo exhibitions</h3>
+        <ExhibitionRows items={exhibitions.solo} />
+
+        <h3 class="subhead mono">Selected group exhibitions</h3>
+        <ExhibitionRows items={shown} />
+        {
+          rest.length > 0 && (
+            <details class="more">
+              <summary class="mono">Earlier group exhibitions and fairs</summary>
+              <ExhibitionRows items={rest} />
+              <h4 class="subhead mono">Fairs and public showings</h4>
+              <ExhibitionRows items={exhibitions.fairs} />
+            </details>
+          )
+        }
+
+        <h3 class="subhead mono">Curatorial &amp; jury service</h3>
+        <ExhibitionRows items={exhibitions.curatorial} />
+
+        <h3 class="subhead mono">Commissions</h3>
+        <p>{exhibitions.commissions}</p>
+
+        <p class="pending-note">{exhibitions.pending}</p>
+      </div>
+    </div>
+
+    <a class="cv-cta" href={asset(cv.file)} download>
+      <span class="cv-title">{cv.cta}</span>
+      <span class="cv-size mono">PDF • {size}</span>
+    </a>
+  </div>
+</section>

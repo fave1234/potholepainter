@@ -1,0 +1,17 @@
+---
+const { items } = Astro.props;
+---
+
+<ul class="rows">
+  {
+    items.map((x) => (
+      <li>
+        <span class="mono">{x.year}</span>
+        <div>
+          <p>{x.title}</p>
+          {x.venue && <p class="rows-note">{x.venue}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,73 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { plate } from '../lib/plates.js';
+
+const { work, slot } = Astro.props;
+const source = plate(work.image);
+const large = await getImage({ src: source, width: source.width, format: 'webp' });
+const thumb = await getImage({ src: source, width: 240, format: 'webp' });
+
+// Works hang to relative scale: a 200 cm canvas reads larger than a 76 cm sheet.
+const hang = (0.46 + (0.34 * Math.min(work.heightCm, 200)) / 200).toFixed(3);
+const alt = work.standIn
+  ? `Stand-in surface study for “${work.title}”: ${work.study}. Not a reproduction of the work.`
+  : `${work.title}, ${work.year}. ${work.medium}.`;
+---
+
+<article
+  class="card"
+  data-slot={slot}
+  data-work={work.id}
+  data-series={work.series.join(' ')}
+  data-available={String(work.available)}
+  data-title={work.title}
+  data-year={work.year}
+  data-dims={work.dimensions}
+  data-thumb={thumb.src}
+>
+  <div class="wall" style={`--hang:${hang}; --ratio:${source.width / source.height}`}>
+    <ul class="badges" aria-label="Status">
+      {work.badges.map((badge) => <li class={`badge mono badge-${badge.tone}`}>{badge.label}</li>)}
+    </ul>
+    <button
+      type="button"
+      class:list={['work', work.frame && `frame-${work.frame}`]}
+      data-view={large.src}
+      data-title={work.title}
+      data-meta={`${work.year} • ${work.medium} • ${work.dimensions}${work.standIn ? ' • Stand-in image' : ''}`}
+    >
+      <span class="work-surface">
+        <Image src={source} widths={[360, 560, 800]} sizes="(min-width: 900px) 34vw, 70vw" alt={alt} />
+        <span class="overlay mono" aria-hidden="true">
+          <span>{work.medium}</span>
+          <span>{work.dimensions}</span>
+          <span class="overlay-action">{work.year} • Enlarge</span>
+        </span>
+      </span>
+      <span class="sr-only">Enlarge {work.title}</span>
+    </button>
+    {work.standIn && <p class="standin mono">Stand-in image</p>}
+  </div>
+
+  <div class="card-body">
+    <div class="card-head">
+      <h3>{work.title.replace('No. ', 'No.\u00a0')}</h3>
+      <p class="mono year">{work.year}</p>
+    </div>
+    <p class="meta mono">{work.medium} • {work.dimensions}</p>
+    <div class="card-foot">
+      {work.price && <p class="price mono">{work.price}</p>}
+      {
+        work.action.type === 'inquire' ? (
+          <a class="btn btn-solid" href="#inquire" data-inquire={work.id}>
+            {work.action.label}
+          </a>
+        ) : (
+          <button type="button" class="btn btn-line" data-panel={`record-${work.id}`}>
+            {work.action.label}
+          </button>
+        )
+      }
+    </div>
+  </div>
+</article>
