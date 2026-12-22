@@ -1,0 +1,164 @@
+---
+import Arrow from './Arrow.astro';
+import { artworks, essays, inquiry, thesis } from '../data/site.js';
+const unavailable = essays.filter((e) => !e.action.href);
+---
+
+<!-- Inquiry drawer -->
+<dialog class="drawer" id="inquiry-drawer" aria-labelledby="inquiry-heading">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 class="mono" id="inquiry-heading">Acquisition inquiry</h2>
+      <button type="button" class="close mono" data-close>Close</button>
+    </div>
+
+    <div class="inquiry-work" id="inquiry-work">
+      <img id="inquiry-thumb" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="96" height="120" />
+      <div>
+        <p class="inquiry-title" id="inquiry-title"></p>
+        <p class="mono inquiry-dims" id="inquiry-dims"></p>
+      </div>
+    </div>
+
+    <form id="inquiry-form" data-email={inquiry.email} data-endpoint={inquiry.endpoint}>
+      <label class="field">
+        <span class="mono">Name</span>
+        <input name="name" autocomplete="name" required />
+      </label>
+
+      <fieldset class="field">
+        <legend class="mono">Collector Type</legend>
+        <div class="segmented">
+          {
+            inquiry.collectorTypes.map((type, i) => (
+              <label>
+                <input type="radio" name="collector" value={type} required checked={i === 0} />
+                <span class="mono">{type}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span class="mono">Message</span>
+        <textarea name="message" rows="6" required></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-solid">Send Inquiry</button>
+      <p class="form-note" id="form-note">
+        {
+          inquiry.endpoint
+            ? 'Your inquiry is sent directly to the studio.'
+            : `Opens a draft in your email app, addressed to ${inquiry.email}.`
+        }
+      </p>
+    </form>
+
+    <div class="inquiry-done" id="inquiry-done" hidden tabindex="-1">
+      <p class="done-title" id="done-title"></p>
+      <p id="done-text"></p>
+      <div id="done-copy">
+        <label class="field">
+          <span class="mono">Inquiry text</span>
+          <textarea id="done-body" rows="9" readonly></textarea>
+        </label>
+        <button type="button" class="btn btn-line" id="copy-inquiry">Copy text</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Reading panel: thesis abstract, archival records, essay notices -->
+<dialog class="drawer" id="panel" aria-label="Archive record">
+  <div class="sheet">
+    <div class="sheet-head">
+      <p class="mono">Studio Archive</p>
+      <button type="button" class="close mono" data-close>Close</button>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </div>
+</dialog>
+
+<!-- Zoom viewer -->
+<dialog class="viewer on-dark" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <div>
+      <p class="viewer-title" id="viewer-title"></p>
+      <p class="mono viewer-meta" id="viewer-meta"></p>
+    </div>
+    <div class="viewer-actions">
+      <button type="button" class="btn btn-light" id="viewer-zoom" aria-pressed="false">Zoom in</button>
+      <button type="button" class="btn btn-light" data-close>Close</button>
+    </div>
+  </div>
+  <div class="viewer-stage" id="viewer-stage" tabindex="0" role="group" aria-label="Image. Press plus or minus to zoom and arrow keys to pan.">
+    <img id="viewer-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" draggable="false" />
+  </div>
+</dialog>
+
+<template id="tpl-thesis">
+  <h2>Doctoral Thesis Abstract</h2>
+  <p class="mono panel-sub">{thesis.title} • {thesis.year}</p>
+  <p class="mono panel-sub">{thesis.degree}</p>
+  <blockquote>
+    {thesis.excerpts.map((text) => <p>{text}</p>)}
+  </blockquote>
+  <p class="rows-note">Excerpts from the abstract, in the original wording.</p>
+  <div class="panel-actions">
+    <a class="btn btn-solid" href={thesis.pdf} target="_blank" rel="noopener">Download PDF</a>
+    <a class="btn btn-line" href={thesis.record} target="_blank" rel="noopener">Repository record <Arrow /></a>
+  </div>
+</template>
+
+{
+  unavailable.map((essay) => (
+    <template id={`tpl-essay-${essay.id}`}>
+      <h2>{essay.title}</h2>
+      <p class="mono panel-sub">
+        {essay.venue} • {essay.year}
+      </p>
+      <p>The text of this piece is not in the online archive yet.</p>
+      <div class="panel-actions">
+        <button
+          type="button"
+          class="btn btn-solid"
+          data-inquire=""
+          data-message={`I would like to request a copy of “${essay.title}” (${essay.venue}, ${essay.year}).`}
+        >
+          Request a copy
+        </button>
+      </div>
+    </template>
+  ))
+}
+
+{
+  artworks
+    .filter((w) => w.action.type === 'record')
+    .map((work) => (
+      <template id={`tpl-record-${work.id}`}>
+        <h2>{work.title}</h2>
+        <p class="mono panel-sub">Archival record</p>
+        <dl class="record">
+          {[
+            ['Year', String(work.year)],
+            ['Medium', work.medium],
+            ['Dimensions', work.dimensions],
+            ...work.record,
+          ].map(([term, value]) => (
+            <div>
+              <dt class="mono">{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {work.context && <p class="context">{work.context}</p>}
+        <div class="panel-actions">
+          <button type="button" class="btn btn-solid" data-inquire={work.id}>
+            Inquire about this work
+          </button>
+        </div>
+      </template>
+    ))
+}

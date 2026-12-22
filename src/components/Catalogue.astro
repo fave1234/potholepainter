@@ -1,0 +1,55 @@
+---
+import ArtworkCard from './ArtworkCard.astro';
+import { artworks, categories, earlyWorks } from '../data/site.js';
+---
+
+<section class="section catalogue" id="works" aria-labelledby="works-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="overline mono">Acquisitions Catalogue</p>
+        <h2 id="works-title">Selected Works</h2>
+      </div>
+      <p class="section-note mono">Works are shown to relative scale</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="pills" role="group" aria-label="Filter works by series">
+        {
+          categories.map((c, i) => (
+            <button type="button" class="pill mono" data-series={c.id} aria-pressed={String(i === 0)}>
+              {c.label}
+            </button>
+          ))
+        }
+      </div>
+      <label class="switch mono">
+        <input type="checkbox" role="switch" id="available-only" />
+        <span>Show Available Only</span>
+      </label>
+    </div>
+
+    <p class="result-count mono" id="result-count" role="status">
+      Showing {artworks.length} of {artworks.length} works
+    </p>
+
+    <div class="works" id="works-track" data-carousel="works">
+      {artworks.map((work, i) => <ArtworkCard work={work} slot={i} />)}
+    </div>
+
+    <div class="swipe-controls" data-controls="works">
+      <button type="button" class="btn btn-line" data-step="-1">Previous</button>
+      <p class="mono swipe-count" aria-hidden="true"></p>
+      <button type="button" class="btn btn-line" data-step="1">Next</button>
+    </div>
+
+    <p class="empty" id="works-empty" hidden>No works match this selection.</p>
+
+    <div class="ledger" id="early-ledger" hidden>
+      <p class="ledger-intro">{earlyWorks.intro}</p>
+      <ol class="ledger-list mono">
+        {earlyWorks.titles.map((title) => <li>{title}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>

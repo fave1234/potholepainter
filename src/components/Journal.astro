@@ -1,0 +1,89 @@
+---
+import Arrow from './Arrow.astro';
+import { essays, publications, scholarship } from '../data/site.js';
+---
+
+<section class="section journal" id="journal" aria-labelledby="journal-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="overline mono">Journal &amp; Scholarship Reading Room</p>
+        <h2 id="journal-title">Selected Essays &amp; Publications</h2>
+      </div>
+    </div>
+
+    <ol class="essays">
+      {
+        essays.map((essay) => (
+          <li class="essay">
+            <p class="essay-year mono">{essay.year}</p>
+            <div>
+              <h3>{essay.title}</h3>
+              <p class="essay-venue mono">{essay.venue}</p>
+              {essay.abstract ? (
+                <p class="essay-abstract">{essay.quoted ? `“${essay.abstract}”` : essay.abstract}</p>
+              ) : (
+                <p class="essay-abstract pending">Abstract not yet in the archive.</p>
+              )}
+            </div>
+            {essay.action.href ? (
+              <a class="btn btn-line" href={essay.action.href} target="_blank" rel="noopener">
+                {essay.action.label} <Arrow />
+                <span class="sr-only">: {essay.title} (PDF on the university repository, opens in a new tab)</span>
+              </a>
+            ) : (
+              <button type="button" class="btn btn-line" data-panel={`essay-${essay.id}`}>
+                {essay.action.label} <Arrow />
+                <span class="sr-only">: {essay.title}</span>
+              </button>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="record-grid">
+      <details class="more">
+        <summary class="mono">Full publication record ({publications.length})</summary>
+        <ol class="rows">
+          {
+            publications.map((pub) => (
+              <li>
+                <span class="mono">{pub.year}</span>
+                <div>
+                  {pub.href ? (
+                    <a href={pub.href} target="_blank" rel="noopener">{pub.title}</a>
+                  ) : (
+                    <span>{pub.title}</span>
+                  )}
+                  <p class="rows-note">
+                    {pub.with && `With ${pub.with}. `}
+                    {pub.venue}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </details>
+
+      <div class="scholarship">
+        <h3 class="subhead mono">Scholarship on the artist</h3>
+        <ul class="rows">
+          {
+            scholarship.map((s) => (
+              <li>
+                <span class="mono">{s.year}</span>
+                <div>
+                  <a href={s.href} target="_blank" rel="noopener">{s.title}</a>
+                  <p class="rows-note">{s.author}. {s.venue}.</p>
+                  <p class="rows-note">{s.note}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

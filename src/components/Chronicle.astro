@@ -1,0 +1,58 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { chronicle } from '../data/site.js';
+import { plate } from '../lib/plates.js';
+
+const entries = await Promise.all(
+  chronicle.entries.map(async (entry) => {
+    const source = plate(entry.image);
+    const large = await getImage({ src: source, width: source.width, format: 'webp' });
+    const alt = entry.standIn
+      ? `Stand-in image, not a photograph of the event: ${entry.study}.`
+      : entry.caption;
+    return { ...entry, source, large: large.src, alt };
+  }),
+);
+---
+
+<section class="section chronicle" id="chronicle" aria-labelledby="chronicle-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="overline mono">The Chronicle</p>
+        <h2 id="chronicle-title">{chronicle.title}</h2>
+      </div>
+      <p class="section-note">{chronicle.text}</p>
+    </div>
+
+    <div class="diary" data-carousel="diary">
+      {
+        entries.map((entry) => (
+          <figure class="diary-card">
+            <button
+              type="button"
+              class="diary-image"
+              data-view={entry.large}
+              data-title={entry.label}
+              data-meta={`${entry.caption}${entry.standIn ? ' • Stand-in image' : ''}`}
+            >
+              <Image src={entry.source} widths={[400, 640, 900]} sizes="(min-width: 900px) 30vw, 80vw" alt={entry.alt} />
+              <span class="sr-only">Enlarge: {entry.label}</span>
+            </button>
+            <figcaption>
+              <p class="diary-label mono">{entry.label}</p>
+              <p>{entry.caption}</p>
+              {entry.standIn && <p class="diary-pending mono">Stand-in image — photograph to follow</p>}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="swipe-controls" data-controls="diary">
+      <button type="button" class="btn btn-line" data-step="-1">Previous</button>
+      <p class="mono swipe-count" aria-hidden="true"></p>
+      <button type="button" class="btn btn-line" data-step="1">Next</button>
+    </div>
+  </div>
+</section>

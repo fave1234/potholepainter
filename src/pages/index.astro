@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Statement from '../components/Statement.astro';
+import Catalogue from '../components/Catalogue.astro';
+import Chronicle from '../components/Chronicle.astro';
+import Journal from '../components/Journal.astro';
+import Dossier from '../components/Dossier.astro';
+import Footer from '../components/Footer.astro';
+import Dialogs from '../components/Dialogs.astro';
+---
+
+<Base>
+  <Header />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Statement />
+    <Catalogue />
+    <Chronicle />
+    <Journal />
+    <Dossier />
+  </main>
+  <Footer />
+  <Dialogs />
+</Base>

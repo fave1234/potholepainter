@@ -1,0 +1,59 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { hero, thesis } from '../data/site.js';
+import { plate } from '../lib/plates.js';
+
+const p = hero.plate;
+const source = plate(p.image);
+const large = await getImage({ src: source, width: source.width, format: 'webp' });
+const caption = `${p.title} (${p.year}). ${p.medium}. ${p.dimensions}.`;
+const alt = p.standIn
+  ? `Stand-in surface study for “${p.title}”: ${p.study}. Not a reproduction of the work.`
+  : `${p.title}, ${p.year}. ${p.medium}.`;
+---
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="overline mono">{hero.overline}</p>
+      <h1>{hero.title}</h1>
+      <p class="lead">{hero.text}</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#works">{hero.primary}</a>
+        <a class="link-arrow" href={thesis.record} data-panel="thesis">
+          <span>{hero.secondary}</span>
+          <Arrow />
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero-plate" style={`--ratio:${source.width / source.height}`}>
+      <div class="frame">
+        <button
+          type="button"
+          class="zoomable"
+          data-view={large.src}
+          data-title={p.title}
+          data-meta={`${p.year} • ${p.medium} • ${p.dimensions}${p.standIn ? ' • Stand-in image' : ''}`}
+        >
+          <Image
+            src={source}
+            widths={[480, 720, 1000, 1400]}
+            sizes="(min-width: 900px) 46vw, 92vw"
+            alt={alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+          <span class="zoom-hint mono" aria-hidden="true">Enlarge</span>
+          <span class="sr-only">Enlarge plate {p.number}</span>
+        </button>
+      </div>
+      <figcaption class="mono">
+        <span class="plate-no">Plate {p.number}:</span>{' '}
+        {caption}
+        {p.standIn && <span class="standin-note">Stand-in image — reproduction to follow.</span>}
+      </figcaption>
+    </figure>
+  </div>
+</section>
