@@ -42,6 +42,14 @@
   --s8: 30px;
   --radius: 0px;
 
+  /* Layout rhythm: fluid so generous space scales with the viewport.
+     Documented exception to the 2-30px spacing scale above. */
+  --gutter: clamp(20px, 5vw, 72px);
+  --stack-md: clamp(24px, 2.6vw, 36px);
+  --stack-lg: clamp(40px, 5vw, 72px);
+  --block-y: clamp(64px, 8vw, 128px);
+  --section-y: clamp(96px, 12vw, 184px);
+
   /* ---- semantic token layer (design-system maturity) ---- */
   /* colour roles */
   --color-bg: var(--canvas);
@@ -213,7 +221,7 @@ footer[id] {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: var(--s3);
+  padding-inline: var(--gutter);
 }
 
 .sr-only {
@@ -465,7 +473,7 @@ button:hover > .arrow {
 /* ---------- section furniture ---------- */
 
 .section {
-  padding-block: var(--s7);
+  padding-block: var(--section-y);
 }
 
 .section-head {
@@ -473,7 +481,7 @@ button:hover > .arrow {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: end;
   gap: var(--s3);
-  margin-bottom: var(--s5);
+  margin-bottom: var(--stack-lg);
 }
 
 .section-note {
@@ -483,7 +491,7 @@ button:hover > .arrow {
 }
 
 .subhead {
-  margin: var(--s5) 0 var(--s2);
+  margin: var(--stack-md) 0 var(--s3);
   color: var(--muted);
 }
 
@@ -495,7 +503,7 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   gap: var(--s2);
-  padding-block: 12px;
+  padding-block: 18px;
   border-top: 1px solid var(--line);
 }
 
@@ -539,8 +547,8 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: center;
-  gap: var(--s6);
-  padding-block: var(--s6) var(--s7);
+  gap: var(--stack-lg);
+  padding-block: var(--block-y) var(--section-y);
 }
 
 .lead {
@@ -554,7 +562,7 @@ button:hover > .arrow {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s2) var(--s4);
-  margin-top: var(--s5);
+  margin-top: var(--stack-md);
 }
 
 /* The plate keeps its true proportion and fits the first screen. */
@@ -613,7 +621,7 @@ button:hover > .arrow {
 .statement {
   background: var(--ink);
   color: var(--canvas);
-  padding-block: var(--s7);
+  padding-block: var(--section-y);
 }
 
 .statement figure {
@@ -623,7 +631,7 @@ button:hover > .arrow {
 
 .statement .roadline {
   width: 128px;
-  margin: 0 auto var(--s5);
+  margin: 0 auto var(--stack-md);
 }
 
 .statement blockquote p {
@@ -634,7 +642,7 @@ button:hover > .arrow {
 }
 
 .statement figcaption {
-  margin-top: var(--s4);
+  margin-top: var(--stack-md);
   color: var(--on-dark-muted);
 }
 
@@ -738,9 +746,9 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
-  column-gap: var(--s3);
-  row-gap: var(--s6);
-  margin-top: var(--s4);
+  column-gap: var(--stack-md);
+  row-gap: var(--stack-lg);
+  margin-top: var(--stack-lg);
 }
 
 .card {
@@ -946,13 +954,13 @@ button:hover > .arrow {
 }
 
 .empty {
-  margin-top: var(--s4);
+  margin-top: var(--stack-md);
   color: var(--muted);
 }
 
 .ledger {
-  margin-top: var(--s4);
-  padding: var(--s4);
+  margin-top: var(--stack-lg);
+  padding: var(--stack-md);
   border: 1px solid var(--line);
   background: var(--surface);
 }
@@ -963,8 +971,8 @@ button:hover > .arrow {
 
 .ledger-list {
   columns: 4 200px;
-  column-gap: var(--s4);
-  margin-top: var(--s4);
+  column-gap: var(--stack-md);
+  margin-top: var(--stack-md);
   list-style: decimal-leading-zero inside;
 }
 
@@ -1047,8 +1055,8 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) 200px;
   align-items: start;
-  gap: var(--s4);
-  padding-block: var(--s4);
+  gap: var(--stack-md);
+  padding-block: var(--stack-md);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1080,8 +1088,8 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: start;
-  gap: var(--s6);
-  margin-top: var(--s5);
+  gap: var(--stack-lg);
+  margin-top: var(--block-y);
 }
 
 .record-grid .subhead {
@@ -1101,11 +1109,11 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
-  gap: var(--s6);
+  gap: var(--stack-lg);
 }
 
 .credentials {
-  padding: var(--s4);
+  padding: var(--stack-md);
   border: 1px solid var(--line);
   background: var(--surface);
 }
@@ -1136,8 +1144,8 @@ button:hover > .arrow {
   align-items: center;
   justify-content: space-between;
   gap: var(--s2) var(--s4);
-  margin-top: var(--s6);
-  padding: var(--s4);
+  margin-top: var(--block-y);
+  padding: var(--stack-md);
   border-radius: var(--radius);
   background: var(--ink);
   color: var(--canvas);
@@ -1171,7 +1179,7 @@ button:hover > .arrow {
 /* ---------- footer ---------- */
 
 .site-footer {
-  padding-block: var(--s7) var(--s5);
+  padding-block: var(--section-y) var(--block-y);
   background: var(--ink);
   color: var(--canvas);
 }
@@ -1181,8 +1189,8 @@ button:hover > .arrow {
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: var(--s4);
-  padding-block: var(--s6);
+  gap: var(--stack-lg);
+  padding-block: var(--stack-lg);
 }
 
 .notice {
@@ -1196,7 +1204,7 @@ button:hover > .arrow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s3);
-  padding-block: var(--s4);
+  padding-block: var(--stack-md);
   border-top: 1px solid var(--line-dark);
 }
 
@@ -1225,7 +1233,7 @@ button:hover > .arrow {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--s2) var(--s4);
-  padding-top: var(--s4);
+  padding-top: var(--stack-md);
   border-top: 1px solid var(--line-dark);
   color: var(--on-dark-muted);
 }
@@ -1688,8 +1696,8 @@ html.js [data-reveal].is-visible {
 @media (max-width: 899px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s5);
-    padding-block: var(--s5) var(--s6);
+    gap: var(--stack-lg);
+    padding-block: var(--stack-lg) var(--section-y);
   }
 
   .hero-plate {
@@ -1699,13 +1707,13 @@ html.js [data-reveal].is-visible {
 
   .section,
   .statement {
-    padding-block: var(--s6);
+    padding-block: var(--section-y);
   }
 
   .section-head {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s2);
-    margin-bottom: var(--s4);
+    gap: var(--stack-md);
+    margin-bottom: var(--stack-lg);
   }
 
   .section-note {
@@ -1715,7 +1723,7 @@ html.js [data-reveal].is-visible {
   .dossier-grid,
   .record-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s5);
+    gap: var(--stack-lg);
   }
 
   .contacts {
