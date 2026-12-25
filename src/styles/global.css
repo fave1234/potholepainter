@@ -15,28 +15,32 @@
 }
 
 :root {
-  --canvas: #f6f5f2;
-  --surface: #ffffff;
-  --line: #e3dfd6;
-  --ink: #171615;
-  --muted: #68645e;
-  --terracotta: #9e472a; /* laterite */
-  --ochre: #c89d3c; /* linework and badges; text only on dark */
-  --on-dark-muted: #b3ada2;
-  --line-dark: #3a3733;
+  /* Raw palette (from the reference system): black surface, white text.
+     Components must use the semantic roles below, never these values. */
+  --canvas: #000000;
+  --surface: #0b0b0b;
+  --line: #2a2a2a;
+  --ink: #ffffff;
+  --muted: #a6a6a6;
+  --terracotta: #ffffff; /* legacy accent name, now neutral */
+  --ochre: #ffffff;
+  --on-dark-muted: #a6a6a6;
+  --line-dark: #2a2a2a;
 
-  --serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  /* Cormorant Garamond replaces Instrument Serif as the display face. */
+  --serif: 'Cormorant Garamond', 'Bembo', Georgia, serif;
   --mono: 'Naira', 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
   --sans: 'Plus Jakarta Sans Variable', 'Inter', system-ui, sans-serif;
 
-  --s1: 8px;
-  --s2: 16px;
-  --s3: 24px;
-  --s4: 32px;
-  --s5: 48px;
-  --s6: 64px;
-  --s7: 96px;
-  --radius: 2px;
+  --s1: 2px;
+  --s2: 4px;
+  --s3: 5px;
+  --s4: 10px;
+  --s5: 15px;
+  --s6: 16px;
+  --s7: 20px;
+  --s8: 30px;
+  --radius: 0px;
 
   /* ---- semantic token layer (design-system maturity) ---- */
   /* colour roles */
@@ -47,20 +51,23 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--ink);
-  --color-accent: var(--terracotta);
-  --color-accent-strong: #7c3520; /* deeper laterite for press/hover */
-  --color-accent-2: var(--ochre);
+  --color-accent: var(--ink);
+  --color-accent-strong: #d4d4d4; /* press/hover, still AA on black */
+  --color-accent-2: var(--ink);
   --on-dark: var(--canvas);
   --on-dark-line: var(--line-dark);
 
-  /* type ramp */
+  /* type ramp: reference scale for UI text, 16px base */
   --text-xs: 11px;
   --text-sm: 12px;
   --text-md: 13px;
-  --text-lg: 18px;
-  --text-xl: 22px;
-  --text-2xl: 26px;
-  --text-3xl: 32px;
+  --text-lg: 13.33px;
+  --text-xl: 14px;
+  --text-2xl: 15px;
+  --text-3xl: 16px;
+  --text-4xl: 30px;
+  /* documented exception: display headings only, fluid up to 30px-scale ceiling */
+  --text-display: clamp(40px, 6vw, 72px);
 
   /* spacing refine (aliases of --s*) */
   --space-1: var(--s1);
@@ -70,6 +77,7 @@
   --space-5: var(--s5);
   --space-6: var(--s6);
   --space-7: var(--s7);
+  --space-8: var(--s8);
 
   /* motion — deliberate, not the mis-extracted 800/1000ms */
   --duration-instant: 120ms;
@@ -80,7 +88,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* focus + layers + radius */
-  --focus-ring: 2px solid var(--color-accent);
+  --focus-ring: 2px solid var(--ink);
   --focus-offset: 3px;
   --radius-2: 2px;
   --z-skip: 60;
@@ -279,9 +287,9 @@ footer[id] {
 }
 
 .btn-solid:hover {
-  border-color: var(--terracotta);
-  background: var(--terracotta);
-  color: #fff;
+  border-color: var(--color-accent-strong);
+  background: var(--color-accent-strong);
+  color: var(--canvas);
 }
 
 .btn-line:hover {
@@ -301,7 +309,7 @@ footer[id] {
 
 .btn:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 rgb(23 22 21 / 0.25);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.6);
 }
 
 /* Disabled parity: every control reads its state by colour and weight, not only cursor. */
@@ -598,8 +606,8 @@ button:hover > .arrow {
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow:
-    0 40px 64px -48px rgb(23 22 21 / 0.55),
-    0 2px 8px rgb(23 22 21 / 0.05);
+    0 40px 64px -48px rgb(0 0 0 / 0.7),
+    0 2px 8px rgb(0 0 0 / 0.4);
 }
 
 .zoomable {
@@ -680,6 +688,15 @@ button:hover > .arrow {
 .statement figcaption {
   margin-top: var(--s4);
   color: var(--on-dark-muted);
+}
+
+/* Inverted bands (statement, footer) are white with black text. Their muted
+   and rule tones are re-declared locally so every pair stays at 4.5:1 or better. */
+.statement,
+.site-footer {
+  --on-dark-muted: #4a4a4a; /* 8.9:1 on #ffffff */
+  --line-dark: #c8c8c8;
+  --ochre: var(--canvas); /* accents become black on the white band */
 }
 
 /* ---------- catalogue ---------- */
@@ -789,7 +806,7 @@ button:hover > .arrow {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, #efede8 0%, #e8e5de 82%, #e2ded5 100%);
+  background: var(--surface);
 }
 
 .badges {
@@ -810,7 +827,7 @@ button:hover > .arrow {
 
 .badge-available {
   background: var(--ochre);
-  color: var(--ink);
+  color: var(--canvas);
 }
 
 .badge-plain {
@@ -825,7 +842,7 @@ button:hover > .arrow {
 
 .badge-loan {
   background: var(--terracotta);
-  color: #fff;
+  color: var(--canvas);
 }
 
 .work {
@@ -838,8 +855,8 @@ button:hover > .arrow {
   border: 0;
   background: var(--surface);
   box-shadow:
-    0 32px 40px -28px rgb(23 22 21 / 0.6),
-    0 2px 6px rgb(23 22 21 / 0.14);
+    0 32px 40px -28px rgb(0 0 0 / 0.7),
+    0 2px 6px rgb(0 0 0 / 0.5);
   cursor: zoom-in;
   transform: translate(-50%, -50%);
 }
@@ -881,9 +898,8 @@ button:hover > .arrow {
 
 /* Raw oak frame with a paper margin */
 .frame-oak {
-  border: 10px solid #a87c4f;
-  border-image: linear-gradient(135deg, #c8a06e, #8d6339 35%, #ba8f60 62%, #7b5430) 10;
-  background: #fbf9f4;
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .frame-oak .work-surface {
@@ -895,7 +911,7 @@ button:hover > .arrow {
   inset: auto 0 0;
   display: grid;
   padding: 12px;
-  background: rgb(23 22 21 / 0.92);
+  background: rgb(0 0 0 / 0.92);
   color: var(--canvas);
   text-align: left;
   transform: translateY(101%);
@@ -929,7 +945,7 @@ button:hover > .arrow {
   position: absolute;
   bottom: 6px;
   left: 12px;
-  color: #55514b; /* 4.5:1 or better on the darkest part of the wall */
+  color: var(--muted); /* 4.5:1 or better on the darkest part of the wall */
 }
 
 .card-body {
@@ -1221,11 +1237,12 @@ button:hover > .arrow {
 
 .cv-cta:hover {
   background: var(--terracotta);
+  color: var(--canvas);
 }
 
 .cv-cta:hover .cv-size {
-  border-color: #fff;
-  color: #fff;
+  border-color: var(--canvas);
+  color: var(--canvas);
 }
 
 /* ---------- footer ---------- */
@@ -1303,7 +1320,7 @@ button:hover > .arrow {
 /* ---------- dialogs ---------- */
 
 dialog::backdrop {
-  background: rgb(23 22 21 / 0.6);
+  background: rgb(0 0 0 / 0.7);
 }
 
 .drawer {
@@ -1602,7 +1619,7 @@ dialog::backdrop {
   margin: 0;
   padding: 0;
   border: 0;
-  background: #100f0e;
+  background: var(--surface);
   color: var(--canvas);
 }
 
