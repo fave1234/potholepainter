@@ -31,7 +31,7 @@ const doc = new PDFDocument({
 const stream = createWriteStream(out);
 doc.pipe(stream);
 
-doc.registerFont('serif', font('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff'));
+doc.registerFont('serif', font('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff'));
 doc.registerFont('sans', font('@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff'));
 doc.registerFont('mono', font('@fontsource/space-mono/files/space-mono-latin-400-normal.woff'));
 
