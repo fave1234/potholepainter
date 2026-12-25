@@ -1764,11 +1764,11 @@ html.js [data-reveal].is-visible {
     grid-auto-columns: 86%;
     grid-auto-flow: column;
     gap: var(--s2);
-    margin-inline: calc(var(--s3) * -1);
-    padding: 0 var(--s3) var(--s1);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) var(--s1);
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: var(--s3);
+    scroll-padding-inline: var(--gutter);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
