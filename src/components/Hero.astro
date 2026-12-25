@@ -15,7 +15,7 @@ const alt = p.standIn
 
 <section class="hero" id="top">
   <div class="wrap hero-grid">
-    <div class="hero-copy">
+    <div class="hero-copy" data-reveal>
       <p class="overline mono">{hero.overline}</p>
       <h1>{hero.title}</h1>
       <p class="lead">{hero.text}</p>
@@ -28,7 +28,7 @@ const alt = p.standIn
       </div>
     </div>
 
-    <figure class="hero-plate" style={`--ratio:${source.width / source.height}`}>
+    <figure class="hero-plate" style={`--ratio:${source.width / source.height}`} data-reveal data-reveal-delay="120">
       <div class="frame">
         <button
           type="button"

@@ -14,7 +14,7 @@ const rest = exhibitions.group.slice(exhibitions.groupShown);
 
 <section class="section dossier" id="cv" aria-labelledby="cv-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
         <p class="overline mono">Dossier</p>
         <h2 id="cv-title">{dossier.title}</h2>
@@ -22,7 +22,7 @@ const rest = exhibitions.group.slice(exhibitions.groupShown);
       <p class="section-note">{dossier.biography}</p>
     </div>
 
-    <div class="dossier-grid">
+    <div class="dossier-grid" data-reveal>
       <div class="credentials">
         <h3 class="subhead mono">Faculty appointment</h3>
         <p class="rank">{dossier.appointment.rank}</p>
@@ -84,7 +84,7 @@ const rest = exhibitions.group.slice(exhibitions.groupShown);
       </div>
     </div>
 
-    <a class="cv-cta" href={asset(cv.file)} download>
+    <a class="cv-cta" href={asset(cv.file)} download data-reveal>
       <span class="cv-title">{cv.cta}</span>
       <span class="cv-size mono">PDF • {size}</span>
     </a>

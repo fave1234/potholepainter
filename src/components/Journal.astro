@@ -5,7 +5,7 @@ import { essays, publications, scholarship } from '../data/site.js';
 
 <section class="section journal" id="journal" aria-labelledby="journal-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
         <p class="overline mono">Journal &amp; Scholarship Reading Room</p>
         <h2 id="journal-title">Selected Essays &amp; Publications</h2>
@@ -15,7 +15,7 @@ import { essays, publications, scholarship } from '../data/site.js';
     <ol class="essays">
       {
         essays.map((essay) => (
-          <li class="essay">
+          <li class="essay" data-reveal>
             <p class="essay-year mono">{essay.year}</p>
             <div>
               <h3>{essay.title}</h3>
@@ -42,7 +42,7 @@ import { essays, publications, scholarship } from '../data/site.js';
       }
     </ol>
 
-    <div class="record-grid">
+    <div class="record-grid" data-reveal>
       <details class="more">
         <summary class="mono">Full publication record ({publications.length})</summary>
         <ol class="rows">

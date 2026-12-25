@@ -17,7 +17,7 @@ const entries = await Promise.all(
 
 <section class="section chronicle" id="chronicle" aria-labelledby="chronicle-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div>
         <p class="overline mono">The Chronicle</p>
         <h2 id="chronicle-title">{chronicle.title}</h2>
@@ -27,8 +27,8 @@ const entries = await Promise.all(
 
     <div class="diary" data-carousel="diary">
       {
-        entries.map((entry) => (
-          <figure class="diary-card">
+        entries.map((entry, i) => (
+          <figure class="diary-card" data-reveal data-reveal-delay={i * 90}>
             <button
               type="button"
               class="diary-image"

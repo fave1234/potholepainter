@@ -37,6 +37,55 @@
   --s6: 64px;
   --s7: 96px;
   --radius: 2px;
+
+  /* ---- semantic token layer (design-system maturity) ---- */
+  /* colour roles */
+  --color-bg: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-text: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--ink);
+  --color-accent: var(--terracotta);
+  --color-accent-strong: #7c3520; /* deeper laterite for press/hover */
+  --color-accent-2: var(--ochre);
+  --on-dark: var(--canvas);
+  --on-dark-line: var(--line-dark);
+
+  /* type ramp */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+
+  /* spacing refine (aliases of --s*) */
+  --space-1: var(--s1);
+  --space-2: var(--s2);
+  --space-3: var(--s3);
+  --space-4: var(--s4);
+  --space-5: var(--s5);
+  --space-6: var(--s6);
+  --space-7: var(--s7);
+
+  /* motion — deliberate, not the mis-extracted 800/1000ms */
+  --duration-instant: 120ms;
+  --duration-fast: 220ms;
+  --duration-base: 380ms;
+  --duration-slow: 640ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* focus + layers + radius */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+  --radius-2: 2px;
+  --z-skip: 60;
+  --z-header: 30;
+  --z-dialog: 50;
 }
 
 /* ---------- base ---------- */
@@ -126,8 +175,8 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--terracotta);
-  outline-offset: 3px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .on-dark :focus-visible,
@@ -217,9 +266,11 @@ footer[id] {
   text-transform: uppercase;
   text-decoration: none;
   transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    color 0.2s;
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease);
 }
 
 .btn-solid {
@@ -246,6 +297,36 @@ footer[id] {
 .btn-light:hover {
   background: var(--canvas);
   color: var(--ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgb(23 22 21 / 0.25);
+}
+
+/* Disabled parity: every control reads its state by colour and weight, not only cursor. */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-solid:disabled,
+.btn-solid[aria-disabled='true'] {
+  border-color: var(--line-dark);
+  background: var(--line-dark);
+  color: var(--on-dark-muted);
+}
+
+.cv-cta:disabled,
+.cv-cta[aria-disabled='true'] {
+  background: var(--line-dark);
+  color: var(--on-dark-muted);
+  cursor: default;
 }
 
 .arrow {
@@ -1338,6 +1419,66 @@ dialog::backdrop {
   resize: vertical;
 }
 
+/* Every field carries a state: default, focus, invalid/error, and disabled. */
+.field input:not([type='radio']):focus,
+.field textarea:focus {
+  border-color: var(--ink);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.field input:not([type='radio']):disabled,
+.field textarea:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--color-accent);
+  border-width: 2px;
+  padding: 11px;
+}
+
+.field-error {
+  display: none;
+  margin-top: var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.field input[aria-invalid='true'] ~ .field-error,
+.field textarea[aria-invalid='true'] ~ .field-error {
+  display: block;
+}
+
+/* Loading state on the submit control. */
+.btn[aria-busy='true'] {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn[aria-busy='true']::after {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  content: '';
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .segmented {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1522,6 +1663,24 @@ dialog::backdrop {
 html:not(.js) button[data-panel],
 html:not(.js) .zoom-hint {
   display: none;
+}
+
+/* ---------- scroll reveal ---------- */
+/* Gated on .js so the page is fully legible without scripting or if the
+   observer never runs. Reduced-motion users see content immediately. */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- responsive ---------- */
@@ -1799,6 +1958,12 @@ html:not(.js) .zoom-hint {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   *,

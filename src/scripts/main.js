@@ -2,6 +2,30 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+/* ---------- scroll reveal ---------- */
+
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (prefersReduced || !('IntersectionObserver' in window)) {
+  $$('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          // Honour any intent-built stagger without ever creating a layout wait.
+          const delay = Number(entry.target.dataset.revealDelay || 0);
+          entry.target.style.transitionDelay = `${delay}ms`;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+  );
+  $$('[data-reveal]').forEach((el) => revealObserver.observe(el));
+}
+
 /* ---------- mobile menu and current section ---------- */
 
 const toggle = $('.menu-toggle');
@@ -211,14 +235,25 @@ function showDone(title, text, body) {
   done.focus();
 }
 
-form.addEventListener('input', (event) => event.target.setCustomValidity?.(''));
+form.addEventListener('input', (event) => {
+  event.target.setCustomValidity?.('');
+  event.target.removeAttribute('aria-invalid');
+});
+
+function validate() {
+  let ok = true;
+  for (const field of [form.elements.name, form.elements.message]) {
+    const valid = Boolean(field.value.trim());
+    field.setCustomValidity(valid ? '' : 'Please fill in this field.');
+    field.setAttribute('aria-invalid', String(!valid));
+    if (!valid) ok = false;
+  }
+  return ok && form.reportValidity();
+}
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  for (const field of [form.elements.name, form.elements.message]) {
-    field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
-  }
-  if (!form.reportValidity()) return;
+  if (!validate()) return;
 
   const data = {
     name: form.elements.name.value.trim(),
@@ -234,6 +269,7 @@ form.addEventListener('submit', async (event) => {
 
   if (endpoint) {
     const button = $('[type="submit"]', form);
+    button.setAttribute('aria-busy', 'true');
     button.disabled = true;
     try {
       const response = await fetch(endpoint, {
@@ -246,6 +282,7 @@ form.addEventListener('submit', async (event) => {
     } catch {
       showDone('Not sent', `Something went wrong. Please copy the text below and email it to ${email}.`, body);
     } finally {
+      button.removeAttribute('aria-busy');
       button.disabled = false;
     }
     return;

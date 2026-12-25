@@ -5,7 +5,7 @@ import { footer, identity, inquiry } from '../data/site.js';
 <footer class="site-footer on-dark" id="inquire">
   <div class="wrap">
     <div class="roadline" aria-hidden="true"></div>
-    <div class="footer-lead">
+    <div class="footer-lead" data-reveal>
       <div>
         <h2 class="sr-only">Acquisitions and inquiries</h2>
         <p class="notice">{footer.notice}</p>
@@ -13,7 +13,7 @@ import { footer, identity, inquiry } from '../data/site.js';
       <a class="btn btn-light" href={`mailto:${inquiry.email}`} data-inquire="">Open an inquiry</a>
     </div>
 
-    <dl class="contacts">
+    <dl class="contacts" data-reveal>
       {
         footer.contacts.map((c) => (
           <div>
