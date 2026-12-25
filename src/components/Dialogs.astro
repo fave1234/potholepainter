@@ -23,7 +23,8 @@ const unavailable = essays.filter((e) => !e.action.href);
     <form id="inquiry-form" data-email={inquiry.email} data-endpoint={inquiry.endpoint}>
       <label class="field">
         <span class="mono">Name</span>
-        <input name="name" autocomplete="name" required />
+        <input name="name" autocomplete="name" required aria-describedby="name-error" />
+        <span class="field-error mono" id="name-error" role="alert">Please enter your name.</span>
       </label>
 
       <fieldset class="field">
@@ -42,7 +43,8 @@ const unavailable = essays.filter((e) => !e.action.href);
 
       <label class="field">
         <span class="mono">Message</span>
-        <textarea name="message" rows="6" required></textarea>
+        <textarea name="message" rows="6" required aria-describedby="message-error"></textarea>
+        <span class="field-error mono" id="message-error" role="alert">Please write a short message.</span>
       </label>
 
       <button type="submit" class="btn btn-solid">Send Inquiry</button>
