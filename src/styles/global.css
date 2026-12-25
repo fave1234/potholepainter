@@ -359,21 +359,6 @@ button:hover > .arrow {
 }
 
 /* ---------- header ---------- */
-
-.archive-bar {
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-
-.archive-bar p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: var(--s2);
-  padding-block: var(--s1);
-  text-align: center;
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -404,10 +389,6 @@ button:hover > .arrow {
   text-transform: uppercase;
 }
 
-.wordmark-sub {
-  color: var(--muted);
-}
-
 .menu ul {
   display: flex;
   gap: var(--s4);
@@ -426,10 +407,6 @@ button:hover > .arrow {
 .menu li a:hover,
 .menu li a[aria-current='true'] {
   border-bottom-color: var(--terracotta);
-}
-
-.menu-instagram {
-  display: none;
 }
 
 .header-actions {
@@ -503,21 +480,6 @@ button:hover > .arrow {
   color: var(--muted);
   max-width: 52ch;
   justify-self: end;
-}
-
-.overline {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: var(--s2);
-  color: var(--terracotta);
-}
-
-.overline::before {
-  width: 32px;
-  height: 2px;
-  background: var(--ochre);
-  content: '';
 }
 
 .subhead {
@@ -630,16 +592,6 @@ button:hover > .arrow {
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.zoom-hint {
-  position: absolute;
-  right: var(--s1);
-  bottom: var(--s1);
-  padding: 4px var(--s1);
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--canvas);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .zoomable:hover img {
     transform: scale(1.8);
@@ -649,10 +601,6 @@ button:hover > .arrow {
 .hero-plate figcaption {
   margin-top: var(--s2);
   color: var(--muted);
-}
-
-.plate-no {
-  color: var(--terracotta);
 }
 
 .standin-note {
@@ -906,38 +854,13 @@ button:hover > .arrow {
   inset: 8px;
 }
 
-.overlay {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  padding: 12px;
-  background: rgb(0 0 0 / 0.92);
-  color: var(--canvas);
-  text-align: left;
-  transform: translateY(101%);
-  transition: transform 0.3s ease;
-}
-
-.overlay-action {
-  margin-top: var(--s1);
-  color: var(--ochre);
-}
-
 .work:focus-visible img {
   transform: scale(1.05);
-}
-
-.work:focus-visible .overlay {
-  transform: none;
 }
 
 @media (hover: hover) {
   .work:hover img {
     transform: scale(1.05);
-  }
-
-  .work:hover .overlay {
-    transform: none;
   }
 }
 
@@ -1537,12 +1460,6 @@ dialog::backdrop {
   outline-offset: 2px;
 }
 
-.form-note {
-  color: var(--muted);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
 .inquiry-done {
   display: grid;
   gap: var(--s3);
@@ -1751,13 +1668,6 @@ html.js [data-reveal].is-visible {
     color: var(--terracotta);
   }
 
-  .js .menu-instagram {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    margin-top: var(--s1);
-  }
-
   html:not(.js) .header-bar {
     flex-wrap: wrap;
   }
@@ -1923,18 +1833,6 @@ html.js [data-reveal].is-visible {
     font-size: 21px;
   }
 
-  .wordmark-sub {
-    font-size: 11px;
-  }
-
-  .archive-bar .sep {
-    display: none;
-  }
-
-  .archive-bar p span {
-    flex-basis: 100%;
-  }
-
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -1989,4 +1887,9 @@ html.js [data-reveal].is-visible {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Reveal-free sheet header: the close control sits at the end. */
+.sheet-head > .close {
+  margin-left: auto;
 }

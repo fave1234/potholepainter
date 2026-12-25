@@ -15,16 +15,10 @@ import { footer, identity, inquiry } from '../data/site.js';
 
     <dl class="contacts" data-reveal>
       {
-        footer.contacts.map((c) => (
+        footer.contacts.filter((c) => c.value).map((c) => (
           <div>
             <dt class="mono">{c.label}</dt>
-            <dd>
-              {c.value ? (
-                c.href ? <a href={c.href}>{c.value}</a> : c.value
-              ) : (
-                <span class="pending">To be supplied</span>
-              )}
-            </dd>
+            <dd>{c.href ? <a href={c.href}>{c.value}</a> : c.value}</dd>
           </div>
         ))
       }
@@ -33,7 +27,7 @@ import { footer, identity, inquiry } from '../data/site.js';
     <div class="footer-base mono">
       <p>{footer.copyright}</p>
       <p>
-        <a href={identity.instagram.url} target="_blank" rel="noopener">Instagram {identity.instagram.handle}</a>
+        <a href={identity.instagram.url} target="_blank" rel="noopener">Instagram</a>
         <a href="#top">Back to top</a>
       </p>
     </div>

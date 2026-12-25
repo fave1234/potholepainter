@@ -16,9 +16,7 @@ const alt = p.standIn
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy" data-reveal>
-      <p class="overline mono">{hero.overline}</p>
       <h1>{hero.title}</h1>
-      <p class="lead">{hero.text}</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#works">{hero.primary}</a>
         <a class="link-arrow" href={thesis.record} data-panel="thesis">
@@ -45,14 +43,12 @@ const alt = p.standIn
             loading="eager"
             fetchpriority="high"
           />
-          <span class="zoom-hint mono" aria-hidden="true">Enlarge</span>
           <span class="sr-only">Enlarge plate {p.number}</span>
         </button>
       </div>
       <figcaption class="mono">
-        <span class="plate-no">Plate {p.number}:</span>{' '}
         {caption}
-        {p.standIn && <span class="standin-note">Stand-in image — reproduction to follow.</span>}
+        {p.standIn && <span class="standin-note">Stand-in image.</span>}
       </figcaption>
     </figure>
   </div>

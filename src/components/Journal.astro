@@ -7,8 +7,7 @@ import { essays, publications, scholarship } from '../data/site.js';
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div>
-        <p class="overline mono">Journal &amp; Scholarship Reading Room</p>
-        <h2 id="journal-title">Selected Essays &amp; Publications</h2>
+        <h2 id="journal-title">Essays &amp; Publications</h2>
       </div>
     </div>
 
@@ -20,11 +19,7 @@ import { essays, publications, scholarship } from '../data/site.js';
             <div>
               <h3>{essay.title}</h3>
               <p class="essay-venue mono">{essay.venue}</p>
-              {essay.abstract ? (
-                <p class="essay-abstract">{essay.quoted ? `“${essay.abstract}”` : essay.abstract}</p>
-              ) : (
-                <p class="essay-abstract pending">Abstract not yet in the archive.</p>
-              )}
+              {essay.abstract && <p class="essay-abstract">{essay.quoted ? `“${essay.abstract}”` : essay.abstract}</p>}
             </div>
             {essay.action.href ? (
               <a class="btn btn-line" href={essay.action.href} target="_blank" rel="noopener">
@@ -44,7 +39,7 @@ import { essays, publications, scholarship } from '../data/site.js';
 
     <div class="record-grid" data-reveal>
       <details class="more">
-        <summary class="mono">Full publication record ({publications.length})</summary>
+        <summary class="mono">Publications ({publications.length})</summary>
         <ol class="rows">
           {
             publications.map((pub) => (
