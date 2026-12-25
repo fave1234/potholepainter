@@ -40,11 +40,6 @@ const alt = work.standIn
     >
       <span class="work-surface">
         <Image src={source} widths={[360, 560, 800]} sizes="(min-width: 900px) 34vw, 70vw" alt={alt} />
-        <span class="overlay mono" aria-hidden="true">
-          <span>{work.medium}</span>
-          <span>{work.dimensions}</span>
-          <span class="overlay-action">{work.year} • Enlarge</span>
-        </span>
       </span>
       <span class="sr-only">Enlarge {work.title}</span>
     </button>
@@ -62,11 +57,11 @@ const alt = work.standIn
       {
         work.action.type === 'inquire' ? (
           <a class="btn btn-solid" href="#inquire" data-inquire={work.id}>
-            {work.action.label}
+            {work.action.label}<span class="sr-only"> {work.title}</span>
           </a>
         ) : (
           <button type="button" class="btn btn-line" data-panel={`record-${work.id}`}>
-            {work.action.label}
+            {work.action.label}<span class="sr-only"> {work.title}</span>
           </button>
         )
       }

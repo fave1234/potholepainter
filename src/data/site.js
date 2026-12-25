@@ -14,28 +14,20 @@ export const site = {
 export const identity = {
   name: 'Dr. Johnson Oladesu',
   wordmark: 'Johnson Oladesu',
-  wordmarkSub: 'Studio & Archive',
-  archivalBar: [
-    'Dr. Johnson Oladesu',
-    'Associate Professor, Olabisi Onabanjo University',
-    'Studio: Ago-Iwoye & Lagos',
-  ],
   instagram: { handle: '@potholepainter', url: 'https://www.instagram.com/potholepainter' },
 };
 
 export const nav = [
-  { href: '#works', label: 'Selected Works' },
-  { href: '#chronicle', label: 'The Chronicle' },
-  { href: '#journal', label: 'Journal & Research' },
-  { href: '#cv', label: 'Biography & CV' },
+  { href: '#works', label: 'Works' },
+  { href: '#chronicle', label: 'Chronicle' },
+  { href: '#journal', label: 'Writing' },
+  { href: '#cv', label: 'CV' },
 ];
 
 export const hero = {
-  overline: 'Academic Monograph & Catalogue',
   title: 'The Anatomy of Roadways: Bitumen, Fissures & Socio-Political Satire.',
-  text: 'Exploring four decades of Nigerian environmental decay through Dotlinearism, mixed media, and socio-cultural commentary.',
-  primary: 'Explore Available Works',
-  secondary: 'Read Doctoral Thesis Abstract (2016)',
+  primary: 'View works',
+  secondary: 'Read thesis',
   plate: {
     number: '01',
     title: 'Fissures in Governance III',
@@ -71,10 +63,10 @@ export const thesis = {
 };
 
 export const categories = [
-  { id: 'all', label: 'All Works' },
-  { id: 'chronicles', label: 'Pothole Chronicles (2014–Present)' },
-  { id: 'dotlinearism', label: 'Dotlinearism Studies' },
-  { id: 'early', label: 'Early Metamorphosis' },
+  { id: 'all', label: 'All' },
+  { id: 'chronicles', label: 'Chronicles' },
+  { id: 'dotlinearism', label: 'Dotlinearism' },
+  { id: 'early', label: 'Early works' },
 ];
 
 export const artworks = [
@@ -92,7 +84,7 @@ export const artworks = [
     ],
     available: true,
     price: '₦4,500,000 / $3,200 USD',
-    action: { type: 'inquire', label: 'Inquire to Acquire' },
+    action: { type: 'inquire', label: 'Inquire' },
     image: 'crater-sagamu.jpg',
     standIn: true,
     study: 'a deep crater opening onto red laterite and standing water beside a broken ochre lane line',
@@ -108,7 +100,7 @@ export const artworks = [
     badges: [{ label: 'Private Collection, London', tone: 'collected' }],
     available: false,
     price: 'Acquired (Price on Request)',
-    action: { type: 'record', label: 'View Archival Record' },
+    action: { type: 'record', label: 'View record' },
     record: [
       ['Status', 'Acquired — private collection, London'],
       ['Price', 'On request'],
@@ -130,7 +122,7 @@ export const artworks = [
     badges: [{ label: 'Available', tone: 'available' }],
     available: true,
     price: '₦1,200,000 / $850 USD',
-    action: { type: 'inquire', label: 'Acquire Work' },
+    action: { type: 'inquire', label: 'Inquire' },
     image: 'dotlinearism-study.jpg',
     standIn: true,
     study: 'fine lines, dotted city blocks and a diagonal road of points on cream paper',
@@ -146,7 +138,7 @@ export const artworks = [
     badges: [{ label: 'Institutional Loan', tone: 'loan' }],
     available: false,
     price: null,
-    action: { type: 'record', label: 'Exhibition History' },
+    action: { type: 'record', label: 'View record' },
     record: [
       ['Status', 'On institutional loan'],
       ['Exhibition history', 'Not yet supplied to the archive'],
@@ -162,7 +154,7 @@ export const artworks = [
 // Oils of 1997–2007 listed among the plates of J. A. Sule's MA thesis (ABU, 2010).
 export const earlyWorks = {
   intro:
-    'No reproductions from this period are in the archive yet. These oils are listed among the plates of J. A. Sule’s 2010 study of the artist’s painting styles, 1997–2007.',
+    'No reproductions yet. Listed in J. A. Sule’s 2010 study of the artist’s painting, 1997–2007.',
   titles: [
     'Vibration', 'Good Morning', 'Confused Democracy', 'Harvest', 'Abeokuta-Itaoku',
     'Polo', 'Reflection', 'Butterfly Landscape', 'Before He Rides', 'East or West',
@@ -173,7 +165,6 @@ export const earlyWorks = {
 
 export const chronicle = {
   title: 'Field Research & Encounters',
-  text: 'A visual timeline of highway texture expeditions across Nigeria, academic conferences, and gallery dialogues.',
   entries: [
     {
       label: 'Fieldwork • Ogun State (2022)',
@@ -215,7 +206,7 @@ export const essays = [
     year: 2021,
     venue: 'Journal of Contemporary African Art',
     abstract: null,
-    action: { label: 'Read Essay' },
+    action: { label: 'Request copy' },
   },
   {
     id: 'satire-asphalt',
@@ -223,7 +214,7 @@ export const essays = [
     year: 2023,
     venue: 'Visual Arts Scholarly Review',
     abstract: null,
-    action: { label: 'Read Abstract' },
+    action: { label: 'Request copy' },
   },
 ];
 
@@ -354,8 +345,7 @@ export const exhibitions = {
     { year: '2021', title: 'Jury member, IPCEDU-2021 International Exhibition', venue: 'Gazi University, Türkiye' },
   ],
   commissions: 'Mosaic relief sculptures and paintings for medical clinics in Ota, Ogun State (1989–2004).',
-  pending:
-    'Exhibitions after 2007, including any in London, Dakar or Accra, have not yet been supplied to the archive.',
+  pending: 'Exhibitions after 2007 are not yet in the archive.',
 };
 
 export const cv = {
@@ -364,13 +354,13 @@ export const cv = {
   file: 'cv/johnson-oladesu-cv.pdf',
   generate: true,
   compiled: 'December 2026', // printed in the footer of the generated PDF
-  cta: 'Download Complete Academic Curriculum Vitae (PDF)',
+  cta: 'Download CV (PDF)',
 };
 
 export const footer = {
   notice:
-    'For gallery representations, institutional acquisitions, private viewings, or academic guest lectures, contact the studio directly.',
-  copyright: '© 2026 Dr. Johnson O. Oladesu. All rights reserved. Catalogued by the Studio Archive.',
+    'For representation, acquisition or lectures, contact the studio.',
+  copyright: '© 2026 Dr. Johnson O. Oladesu. All rights reserved.',
   contacts: [
     { label: 'Studio email', value: '' },
     { label: 'Gallery liaison', value: '' },

@@ -7,10 +7,8 @@ import { artworks, categories, earlyWorks } from '../data/site.js';
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div>
-        <p class="overline mono">Acquisitions Catalogue</p>
-        <h2 id="works-title">Selected Works</h2>
+        <h2 id="works-title">Works</h2>
       </div>
-      <p class="section-note mono">Works are shown to relative scale</p>
     </div>
 
     <div class="toolbar">
@@ -25,11 +23,11 @@ import { artworks, categories, earlyWorks } from '../data/site.js';
       </div>
       <label class="switch mono">
         <input type="checkbox" role="switch" id="available-only" />
-        <span>Show Available Only</span>
+        <span>Available only</span>
       </label>
     </div>
 
-    <p class="result-count mono" id="result-count" role="status">
+    <p class="result-count sr-only" id="result-count" role="status">
       Showing {artworks.length} of {artworks.length} works
     </p>
 

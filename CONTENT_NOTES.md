@@ -11,13 +11,13 @@ what still needs confirming. Until then the site stays in draft mode
 | --- | --- | --- |
 | Academic rank | Associate Professor, as briefed | The OOU staff profile (CV updated January 2022) says Senior Lecturer. News items from 2024 and 2025 call him "Dr." and Head of Fine Arts. |
 | Curatorial quote | Attributed to the 2016 dissertation, as briefed | Not found in the accessible text, which stops partway through chapter 2. Confirm wording and page, or change the attribution. |
-| Essays 2 and 3 | Titles, venues and years as briefed, with "Abstract not yet in the archive" | No public trace found. Supply the texts or links, or remove them. |
+| Essays 2 and 3 | Titles, venues and years as briefed, with a "Request copy" button and no abstract | No public trace found. Supply the texts or links, or remove them. |
 | Essay 1 venue | Ph.D. dissertation, ABU Zaria (the brief said "ABU Zaria Press") | The repository lists an unpublished dissertation. Restore the brief's wording if the press did publish it. |
 | Prices and availability | As briefed | Confirm before publishing an offer to sell. |
 | Campus | Ago-Iwoye, as briefed | Some university sources place the department on the Ibogun campus. |
 | M.F.A. year | Left blank | Sources give both 2000 and 2001. |
 | Exhibitions after 2007 | Only jury and directorship roles, with a note on the page | Nothing found for London, Dakar or Accra. |
-| Studio and gallery-liaison email | "To be supplied" | Not provided. The inquiry form addresses the university email for now. |
+| Studio and gallery-liaison email | Hidden until a value is entered in `footer.contacts` | Not provided. The inquiry form addresses the university email for now. |
 
 ## Stand-in material
 

@@ -6,38 +6,21 @@ const instagramLabel = `Instagram ${instagram.handle} (opens in a new tab)`;
 
 <a class="skip mono" href="#main">Skip to content</a>
 
-<div class="archive-bar" role="region" aria-label="Studio details">
-  <p class="wrap mono">
-    {
-      identity.archivalBar.map((part, i) => (
-        <>
-          {i > 0 && <span class="sep" aria-hidden="true">•</span>}
-          <span>{part}</span>
-        </>
-      ))
-    }
-  </p>
-</div>
-
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="wordmark" href="#top">
       <span class="wordmark-name">{identity.wordmark}</span>
-      <span class="wordmark-sub mono">{identity.wordmarkSub}</span>
     </a>
 
     <nav class="menu" id="site-menu" aria-label="Primary">
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
-      <a class="menu-instagram mono" href={instagram.url} target="_blank" rel="noopener" aria-label={instagramLabel}>
-        Instagram {instagram.handle}
-      </a>
     </nav>
 
     <div class="header-actions">
       <a class="btn btn-solid" href="#inquire" data-inquire="">
-        <span>Inquire<span class="wide">&nbsp;/ Acquire</span></span>
+        <span>Inquire</span>
       </a>
       <a class="instagram" href={instagram.url} target="_blank" rel="noopener" aria-label={instagramLabel}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -45,7 +28,6 @@ const instagramLabel = `Instagram ${instagram.handle} (opens in a new tab)`;
           <circle cx="12" cy="12" r="4"></circle>
           <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle>
         </svg>
-        <span class="mono">{instagram.handle}</span>
       </a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu">
         <span class="sr-only">Menu</span>

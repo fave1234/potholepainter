@@ -47,14 +47,7 @@ const unavailable = essays.filter((e) => !e.action.href);
         <span class="field-error mono" id="message-error" role="alert">Please write a short message.</span>
       </label>
 
-      <button type="submit" class="btn btn-solid">Send Inquiry</button>
-      <p class="form-note" id="form-note">
-        {
-          inquiry.endpoint
-            ? 'Your inquiry is sent directly to the studio.'
-            : `Opens a draft in your email app, addressed to ${inquiry.email}.`
-        }
-      </p>
+      <button type="submit" class="btn btn-solid">{inquiry.endpoint ? 'Send' : 'Open email draft'}</button>
     </form>
 
     <div class="inquiry-done" id="inquiry-done" hidden tabindex="-1">
@@ -75,7 +68,7 @@ const unavailable = essays.filter((e) => !e.action.href);
 <dialog class="drawer" id="panel" aria-label="Archive record">
   <div class="sheet">
     <div class="sheet-head">
-      <p class="mono">Studio Archive</p>
+      <h2 class="sr-only">Archive record</h2>
       <button type="button" class="close mono" data-close>Close</button>
     </div>
     <div class="panel-body" id="panel-body"></div>
@@ -106,7 +99,6 @@ const unavailable = essays.filter((e) => !e.action.href);
   <blockquote>
     {thesis.excerpts.map((text) => <p>{text}</p>)}
   </blockquote>
-  <p class="rows-note">Excerpts from the abstract, in the original wording.</p>
   <div class="panel-actions">
     <a class="btn btn-solid" href={thesis.pdf} target="_blank" rel="noopener">Download PDF</a>
     <a class="btn btn-line" href={thesis.record} target="_blank" rel="noopener">Repository record <Arrow /></a>
@@ -120,7 +112,7 @@ const unavailable = essays.filter((e) => !e.action.href);
       <p class="mono panel-sub">
         {essay.venue} • {essay.year}
       </p>
-      <p>The text of this piece is not in the online archive yet.</p>
+      <p>This text is not yet online.</p>
       <div class="panel-actions">
         <button
           type="button"
@@ -141,7 +133,6 @@ const unavailable = essays.filter((e) => !e.action.href);
     .map((work) => (
       <template id={`tpl-record-${work.id}`}>
         <h2>{work.title}</h2>
-        <p class="mono panel-sub">Archival record</p>
         <dl class="record">
           {[
             ['Year', String(work.year)],
@@ -158,7 +149,7 @@ const unavailable = essays.filter((e) => !e.action.href);
         {work.context && <p class="context">{work.context}</p>}
         <div class="panel-actions">
           <button type="button" class="btn btn-solid" data-inquire={work.id}>
-            Inquire about this work
+            Inquire
           </button>
         </div>
       </template>

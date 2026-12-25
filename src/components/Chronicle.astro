@@ -19,10 +19,8 @@ const entries = await Promise.all(
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div>
-        <p class="overline mono">The Chronicle</p>
         <h2 id="chronicle-title">{chronicle.title}</h2>
       </div>
-      <p class="section-note">{chronicle.text}</p>
     </div>
 
     <div class="diary" data-carousel="diary">
@@ -42,7 +40,7 @@ const entries = await Promise.all(
             <figcaption>
               <p class="diary-label mono">{entry.label}</p>
               <p>{entry.caption}</p>
-              {entry.standIn && <p class="diary-pending mono">Stand-in image — photograph to follow</p>}
+              {entry.standIn && <p class="diary-pending mono">Stand-in image</p>}
             </figcaption>
           </figure>
         ))
